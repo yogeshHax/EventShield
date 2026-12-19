@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #171918;
+  --bg-secondary: #202522;
+  --bg-card: #1e2320;
+  --bg-elevated: #262b28;
+  --text-primary: #f4f0e8;
+  --text-secondary: #a6a398;
+  --accent-orange: #c8794d;
+  --accent-teal: #718477;
+  --accent-warn: #c9a45c;
+  --accent-crit: #b5544b;
+  --border-subtle: rgba(244, 240, 232, 0.09);
+  --ivory: #f1eee6;
+  --cream: #e9e5da;
+  --ink: #171918;
+  --copper: #c8794d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: Manrope, system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.005em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-orange);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ascii-scan {
+    display: none;
+  }
+  .spin-slow {
+    animation: none !important;
+  }
+}
+
+.blueprint-grid {
+  background-color: #171918;
+  background-image:
+    linear-gradient(rgba(244, 240, 232, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 240, 232, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.cream-surface {
+  background-color: #f1eee6;
+  color: #171918;
+}
+
+.cream-grain {
+  background-color: #f1eee6;
+  background-image: radial-gradient(rgba(23, 25, 24, 0.045) 0.6px, transparent 0.6px);
+  background-size: 4px 4px;
+}
+
+.panel-card {
+  background-color: #1e2320;
+  border: 1px solid rgba(244, 240, 232, 0.08);
+  border-radius: 3px;
+}
+
+.panel-elevated {
+  background-color: #242a26;
+  border: 1px solid rgba(244, 240, 232, 0.08);
+  border-radius: 2px;
+}
+
+.panel-interactive {
+  transition: border-color 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.panel-interactive:hover {
+  border-color: rgba(200, 121, 77, 0.5);
+  background-color: #232925;
+}
+
+.hairline {
+  border-color: rgba(244, 240, 232, 0.08);
+}
+
+.label-caps {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ASCII architectural panel */
+.ascii-grid-bg {
+  background-image:
+    linear-gradient(rgba(244, 240, 232, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 240, 232, 0.032) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 100%);
+}
+
+@keyframes ascii-scan {
+  0% { top: 4%; opacity: 0; }
+  10% { opacity: 0.55; }
+  90% { opacity: 0.55; }
+  100% { top: 96%; opacity: 0; }
+}
+
+.ascii-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200, 121, 77, 0.55), transparent);
+  animation: ascii-scan 8s linear infinite;
+}
+
+/* Circular typography motif */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.spin-slow {
+  animation: spin-slow 120s linear infinite;
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a423d;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #718477;
+}
+
+/* React Flow architectural overrides */
+.react-flow__node {
+  font-family: Manrope, system-ui, sans-serif;
+}
+.react-flow {
+  --xy-background-color: #171918;
+}
+.react-flow__controls {
+  background: #202522 !important;
+  border: 1px solid rgba(244, 240, 232, 0.12) !important;
+  border-radius: 2px !important;
+  overflow: hidden;
+}
+.react-flow__controls-button {
+  background: #202522 !important;
+  border-bottom: 1px solid rgba(244, 240, 232, 0.08) !important;
+  fill: #f4f0e8 !important;
+}
+.react-flow__controls-button:hover {
+  background: #262b28 !important;
+}
+.react-flow__minimap {
+  background: #171918 !important;
+  border: 1px solid rgba(244, 240, 232, 0.1) !important;
+  border-radius: 2px !important;
+}
+.react-flow__attribution {
+  background: transparent !important;
+  font-family: 'JetBrains Mono', monospace;
+}
+.react-flow__attribution a {
+  color: #a6a398 !important;
+}
+.react-flow__edge-text {
+  font-family: 'JetBrains Mono', monospace;
+}

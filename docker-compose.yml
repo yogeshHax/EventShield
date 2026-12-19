@@ -1,0 +1,30 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      EVENTSHIELD_ENV: ${EVENTSHIELD_ENV:-development}
+      EVENTSHIELD_SECRET_KEY: ${EVENTSHIELD_SECRET_KEY:-change-me-to-a-32-character-minimum-secret-key}
+      EVENTSHIELD_DATABASE_URL: ${EVENTSHIELD_DATABASE_URL:-sqlite:///./data/eventshield.db}
+      EVENTSHIELD_CORS_ORIGINS: ${EVENTSHIELD_CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080}
+      EVENTSHIELD_SEED_DEMO: ${EVENTSHIELD_SEED_DEMO:-true}
+      EVENTSHIELD_GEMINI_API_KEY: ${EVENTSHIELD_GEMINI_API_KEY:-}
+    volumes:
+      - eventshield_data:/app/data
+      - eventshield_uploads:/app/uploads
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  eventshield_data:
+  eventshield_uploads:
