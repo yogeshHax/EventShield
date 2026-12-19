@@ -13,7 +13,7 @@
 [![Gemini AI](https://img.shields.io/badge/AI-Gemini%20(Optional)-E8B84D?style=flat-square)](https://ai.google.dev/)
 [![Tests](https://img.shields.io/badge/Backend%20Tests-31%20Passed-5F9990?style=flat-square)](backend/tests/)
 
-Built for **HACKDAY 2.0** by **Yogesh Prasad** and **Nitesh Kumar Barnwal** ([`@Nitesh0517`](https://github.com/Nitesh0517)).
+Built for **HACKDAY 2.0** by **Yogesh Prasad** and **Nitesh Kumar Barnwal**
 
 </div>
 
